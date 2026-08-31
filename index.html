@@ -6,10 +6,11 @@
     <title>Автомайстерня ДЕНИС</title>
     <style>
         :root {
-            --primary-color: #d9534f;
-            --dark-color: #1a1a1a;
-            --light-color: #f4f4f9;
-            --text-color: #333;
+            --primary-color: #2e7d32; /* Насичений зелений */
+            --accent-color: #4caf50;  /* Яскравий зелений для акцентів */
+            --dark-color: #1b2e1c;    /* Темно-зелений для шапки та підвалу */
+            --light-color: #f1f8e9;   /* Світло-зелений ніжний фон */
+            --text-color: #2c3e50;
         }
 
         * {
@@ -37,13 +38,15 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
 
         .logo {
             font-size: 1.5rem;
             font-weight: bold;
-            color: var(--primary-color);
+            color: var(--accent-color);
             text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         nav ul {
@@ -60,12 +63,12 @@
         }
 
         nav a:hover {
-            color: var(--primary-color);
+            color: var(--accent-color);
         }
 
         /* Головна секція */
         .hero {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1486006920555-c77dce18193b?q=80&w=1200') center/cover;
+            background: linear-gradient(rgba(15, 35, 16, 0.75), rgba(15, 35, 16, 0.75)), url('https://images.unsplash.com/photo-1486006920555-c77dce18193b?q=80&w=1200') center/cover;
             color: white;
             text-align: center;
             padding: 100px 20px;
@@ -74,11 +77,12 @@
         .hero h1 {
             font-size: 2.5rem;
             margin-bottom: 10px;
+            color: #ffffff;
         }
 
         .hero p {
             font-size: 1.2rem;
-            color: #ccc;
+            color: #c8e6c9;
         }
 
         /* Секції */
@@ -100,8 +104,287 @@
             background: white;
             padding: 20px;
             border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(46, 125, 50, 0.1);
+            border-left: 5px solid var(--primary-color);
         }
+
+        .info-card ul {
+            list-style-position: inside;
+            font-size: 1.1rem;
+        }
+
+        .info-card li {
+            margin-bottom: 10px;
+        }
+
+        /* Ціна та Карта */
+        .calculator-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .calc-box, .map-box {
+            flex: 1 1 450px;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(46, 125, 50, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #a5d6a7;
+            border-radius: 5px;
+            font-size: 1rem;
+            outline-color: var(--primary-color);
+        }
+
+        .price-output {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .subtext {
+            font-size: 0.9rem;
+            color: #558b2f;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border-radius: 5px;
+        }
+
+        /* Підвал */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        footer nav {
+            margin-bottom: 15px;
+        }
+
+        footer nav ul {
+            justify-content: center;
+        }
+
+        .alert-text {
+            color: #81c784;
+            font-weight: bold;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Адаптивність для мобільних */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .calculator-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Автомайстерня ДЕНИС</div>
+        <nav>
+            <ul>
+                <li><a href="#main">Головна</a></li>
+                <li><a href="#info">Інформація</a></li>
+                <li><a href="#calc">Ціни та Карта</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="main" class="hero">
+        <h1>Автомайстерня ДЕНИС</h1>
+        <p>Інгульська автомайстерня для вирішення проблем</p>
+    </section>
+
+    <section id="info">
+        <h2>Інформація:</h2>
+        <div class="info-card">
+            <ul>
+                <li><strong>Час обслуговування:</strong> ~25 хвилин</li>
+                <li><strong>Ціна:</strong> Різна ціна на обслуговування (залежить від форми робіт)</li>
+                <li><strong>Графік роботи:</strong>
+                    <ul>
+                        <li>Літо: 10:00 - 20:00</li>
+                        <li>Осінь і весна: 16:00 - 20:00</li>
+                        <li><em>⚠️ Але бувають перерви!</em></li>
+                    </ul>
+                </li>
+                <li><strong>Онлайн підтримка:</strong> Доступна у кутку екрана для запланованого ремонту чи щоб дізнатися графік.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="calc">
+        <h2>Вибрати ремонт:</h2>
+        <div class="calculator-container">
+            <div class="calc-box">
+                <div class="form-group">
+                    <label for="type">1. Тип проблеми:</label>
+                    <select id="type" onchange="updateForm()">
+                        <option value="none">-- Оберіть тип --</option>
+                        <option value="wheels">Колеса</option>
+                        <option value="parts">Запчастини</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="dynamic-group" style="display: none;">
+                    <label id="dynamic-label" for="subType"></label>
+                    <select id="subType" onchange="updateProblems()">
+                    </select>
+                </div>
+
+                <div class="form-group" id="problem-group" style="display: none;">
+                    <label for="problem">3. Проблема:</label>
+                    <select id="problem" onchange="calculatePrice()">
+                    </select>
+                </div>
+
+                <div class="price-output" id="price-display">
+                    Ціна за ремонт: 0 ₴
+                </div>
+                <div class="subtext">
+                    Ви можете запланувати чи обговорити, спілкуючись зі тех. підтримкою.
+                </div>
+            </div>
+
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d10843.651049996473!2d32.226024!3d47.19872!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDfCsDExJzU1LjQiTiAzMsKwMTMnMzMuNyJF!5e0!3m2!1sru!2sua!4v1788168936080!5m2!1sru!2sua" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <nav>
+            <ul>
+                <li><a href="#main">Головна</a></li>
+                <li><a href="#info">Інформація</a></li>
+                <li><a href="#calc">Ціни та Карта</a></li>
+            </ul>
+        </nav>
+        <p>© Автомайстерня ДЕНИС</p>
+        <p class="alert-text">Автомайстерня обслуговує ТІЛЬКИ В с. Інгулка!</p>
+    </footer>
+
+    <script>
+        const basePrices = {
+            wheels: {
+                "R13-R15": { "Прокол/Підкачка": 100, "Заміна шини": 250, "Балансування": 200 },
+                "R16-R18": { "Прокол/Підкачка": 150, "Заміна шини": 350, "Балансування": 300 }
+            },
+            parts: {
+                "Двигун": { "Заміна мастила": 300, "Діагностика": 400, "Дрібний ремонт": 600 },
+                "Ходова": { "Заміна колодок": 400, "Заміна амортизатора": 700 }
+            }
+        };
+
+        function updateForm() {
+            const type = document.getElementById('type').value;
+            const dynamicGroup = document.getElementById('dynamic-group');
+            const dynamicLabel = document.getElementById('dynamic-label');
+            const subTypeSelect = document.getElementById('subType');
+            const problemGroup = document.getElementById('problem-group');
+
+            subTypeSelect.innerHTML = '<option value="none">-- Оберіть --</option>';
+            problemGroup.style.display = 'none';
+
+            if (type === 'wheels') {
+                dynamicLabel.innerText = '2. Тип коліс:';
+                Object.keys(basePrices.wheels).forEach(size => {
+                    subTypeSelect.innerHTML += `<option value="${size}">${size}</option>`;
+                });
+                dynamicGroup.style.display = 'block';
+            } else if (type === 'parts') {
+                dynamicLabel.innerText = '2. Запчастина:';
+                Object.keys(basePrices.parts).forEach(part => {
+                    subTypeSelect.innerHTML += `<option value="${part}">${part}</option>`;
+                });
+                dynamicGroup.style.display = 'block';
+            } else {
+                dynamicGroup.style.display = 'none';
+            }
+            calculatePrice();
+        }
+
+        function updateProblems() {
+            const type = document.getElementById('type').value;
+            const subType = document.getElementById('subType').value;
+            const problemGroup = document.getElementById('problem-group');
+            const problemSelect = document.getElementById('problem');
+
+            problemSelect.innerHTML = '<option value="none">-- Оберіть проблему --</option>';
+
+            if (type !== 'none' && subType !== 'none') {
+                const problems = basePrices[type][subType];
+                Object.keys(problems).forEach(prob => {
+                    problemSelect.innerHTML += `<option value="${problems[prob]}">${prob}</option>`;
+                });
+                problemGroup.style.display = 'block';
+            } else {
+                problemGroup.style.display = 'none';
+            }
+            calculatePrice();
+        }
+
+        function calculatePrice() {
+            const problemPrice = parseInt(document.getElementById('problem').value) || 0;
+            const display = document.getElementById('price-display');
+            display.innerText = `Ціна за ремонт: ${problemPrice} ₴`;
+        }
+    </script>
+
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    Tawk_API.lang = 'uk';
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/6a89b173b56df5344af1ca6a/1k1bl9las';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    </body>
+</html>
 
         .info-card ul {
             list-style-position: inside;
